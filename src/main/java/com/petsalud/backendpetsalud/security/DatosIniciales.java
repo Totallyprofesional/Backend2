@@ -8,11 +8,19 @@ import com.petsalud.backendpetsalud.entity.Rol;
 import com.petsalud.backendpetsalud.entity.Usuario;
 import com.petsalud.backendpetsalud.repository.UsuarioRepository;
 
+import org.springframework.beans.factory.annotation.Value;
+
 @Component
 public class DatosIniciales implements CommandLineRunner {
 
     private final UsuarioRepository repo;
     private final PasswordEncoder encoder;
+
+    @Value("${app.seed.admin-password}")
+    private String adminPassword;
+
+    @Value("${app.seed.vet-password}")
+    private String vetPassword;
 
     public DatosIniciales(UsuarioRepository repo, PasswordEncoder encoder) {
         this.repo = repo;
@@ -21,8 +29,8 @@ public class DatosIniciales implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        crear("admin@petsalud.cl", "Admin1234!", "Admin", Rol.ADMIN);
-        crear("vet@petsalud.cl", "Vet12345!", "Veterinario", Rol.VETERINARIO);
+        crear("admin@petsalud.cl", adminPassword, "Admin", Rol.ADMIN);
+        crear("vet@petsalud.cl", vetPassword, "Veterinario", Rol.VETERINARIO);
     }
 
     private void crear(String email, String clave, String nombre, Rol rol) {

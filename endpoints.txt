@@ -1,0 +1,103 @@
+﻿AuthController.java: @RequestMapping("/api/auth")
+AuthController.java: @PostMapping("/registro")
+AuthController.java: public ResponseEntity<AuthResponse> registrar(@RequestBody RegistroRequest request) {
+AuthController.java: @PostMapping("/login")
+AuthController.java: public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request) {
+CitaController.java: @RequestMapping("/api/citas")
+CitaController.java: @PostMapping
+CitaController.java: public ResponseEntity<Cita> agendarCita(
+CitaController.java: @GetMapping("/{id}")
+CitaController.java: public ResponseEntity<Cita> obtenerCitaPorId(@PathVariable Long id) {
+CitaController.java: @PutMapping("/{id}/estado")
+CitaController.java: public ResponseEntity<Cita> actualizarEstadoCita(@PathVariable Long id, @RequestParam String estado) {
+CitaController.java: @DeleteMapping("/{id}")
+CitaController.java: public ResponseEntity<Void> cancelarCita(@PathVariable Long id) {
+CitaController.java: @GetMapping("/mascota/{mascotaId}")
+CitaController.java: public ResponseEntity<List<Cita>> listarCitasPorMascota(@PathVariable Long mascotaId) {
+CitaController.java: @GetMapping("/veterinario/{veterinarioId}")
+CitaController.java: public ResponseEntity<List<Cita>> listarCitasPorVeterinario(@PathVariable Long veterinarioId) {
+CitaController.java: @GetMapping("/entre-fechas")
+CitaController.java: public ResponseEntity<List<Cita>> listarCitasEntreFechas(
+ExpedienteMedicoController.java: @RequestMapping("/api/expedientes")
+ExpedienteMedicoController.java: @PostMapping
+ExpedienteMedicoController.java: @PreAuthorize("hasAnyAuthority('VETERINARIO', 'ADMIN')")
+ExpedienteMedicoController.java: public ResponseEntity<ExpedienteMedico> agregarRegistro(
+ExpedienteMedicoController.java: @GetMapping("/{id}")
+ExpedienteMedicoController.java: @PreAuthorize("hasAnyAuthority('VETERINARIO', 'ADMIN')")
+ExpedienteMedicoController.java: public ResponseEntity<ExpedienteMedico> obtenerRegistroPorId(@PathVariable Long id) {
+ExpedienteMedicoController.java: @GetMapping("/mascota/{mascotaId}")
+ExpedienteMedicoController.java: @PreAuthorize("hasAnyAuthority('VETERINARIO', 'ADMIN')")
+ExpedienteMedicoController.java: public ResponseEntity<List<ExpedienteMedico>> listarRegistrosPorMascota(@PathVariable Long mascotaId) {
+ExpedienteMedicoController.java: @DeleteMapping("/{id}")
+ExpedienteMedicoController.java: @PreAuthorize("hasAuthority('ADMIN')")
+ExpedienteMedicoController.java: public ResponseEntity<Void> eliminarRegistro(@PathVariable Long id) {
+MascotaController.java: @RequestMapping("/api/mascotas")
+MascotaController.java: @PostMapping("/propietario/{propietarioId}")
+MascotaController.java: public ResponseEntity<Mascota> registrarMascota(@PathVariable Long propietarioId, @RequestBody Mascota mascota) {
+MascotaController.java: @GetMapping("/{id}")
+MascotaController.java: public ResponseEntity<Mascota> obtenerMascotaPorId(@PathVariable Long id) {
+MascotaController.java: @PutMapping("/{id}")
+MascotaController.java: public ResponseEntity<Mascota> actualizarMascota(@PathVariable Long id, @RequestBody Mascota mascota) {
+MascotaController.java: @DeleteMapping("/{id}")
+MascotaController.java: public ResponseEntity<Void> eliminarMascota(@PathVariable Long id) {
+MascotaController.java: @GetMapping("/propietario/{propietarioId}")
+MascotaController.java: public ResponseEntity<List<Mascota>> listarMascotasPorPropietario(@PathVariable Long propietarioId) {
+NotificacionController.java: @RequestMapping("/api/notificaciones")
+NotificacionController.java: @PostMapping("/usuario/{usuarioId}")
+NotificacionController.java: public ResponseEntity<Notificacion> enviarNotificacion(@PathVariable Long usuarioId, @RequestBody Notificacion notificacion) {
+NotificacionController.java: @GetMapping("/{id}")
+NotificacionController.java: public ResponseEntity<Notificacion> obtenerNotificacionPorId(@PathVariable Long id) {
+NotificacionController.java: @GetMapping("/usuario/{usuarioId}")
+NotificacionController.java: public ResponseEntity<List<Notificacion>> listarNotificacionesPorUsuario(@PathVariable Long usuarioId) {
+NotificacionController.java: @GetMapping("/usuario/{usuarioId}/no-leidas")
+NotificacionController.java: public ResponseEntity<List<Notificacion>> listarNotificacionesNoLeidas(@PathVariable Long usuarioId) {
+NotificacionController.java: @PutMapping("/{id}/leida")
+NotificacionController.java: public ResponseEntity<Void> marcarComoLeida(@PathVariable Long id) {
+NotificacionController.java: @DeleteMapping("/{id}")
+NotificacionController.java: public ResponseEntity<Void> eliminarNotificacion(@PathVariable Long id) {
+ProductoController.java: @RequestMapping("/api/productos")
+ProductoController.java: @PostMapping
+ProductoController.java: public ResponseEntity<Producto> agregarProducto(@RequestBody Producto producto) {
+ProductoController.java: @GetMapping("/{id}")
+ProductoController.java: public ResponseEntity<Producto> obtenerProductoPorId(@PathVariable Long id) {
+ProductoController.java: @PutMapping("/{id}")
+ProductoController.java: public ResponseEntity<Producto> actualizarProducto(@PathVariable Long id, @RequestBody Producto producto) {
+ProductoController.java: @DeleteMapping("/{id}")
+ProductoController.java: public ResponseEntity<Void> eliminarProducto(@PathVariable Long id) {
+ProductoController.java: @GetMapping
+ProductoController.java: public ResponseEntity<List<Producto>> listarProductos() {
+ProductoController.java: @GetMapping("/categoria")
+ProductoController.java: public ResponseEntity<List<Producto>> listarProductosPorCategoria(@RequestParam String categoria) {
+ProductoController.java: @GetMapping("/stock-bajo")
+ProductoController.java: public ResponseEntity<List<Producto>> listarProductosConStockBajo(@RequestParam Integer cantidad) {
+RecompensaController.java: @RequestMapping("/api/recompensas")
+RecompensaController.java: @PostMapping("/usuario/{usuarioId}")
+RecompensaController.java: public ResponseEntity<Recompensa> agregarRecompensa(@PathVariable Long usuarioId, @RequestBody Recompensa recompensa) {
+RecompensaController.java: @GetMapping("/{id}")
+RecompensaController.java: public ResponseEntity<Recompensa> obtenerRecompensaPorId(@PathVariable Long id) {
+RecompensaController.java: @GetMapping("/usuario/{usuarioId}")
+RecompensaController.java: public ResponseEntity<List<Recompensa>> listarRecompensasPorUsuario(@PathVariable Long usuarioId) {
+RecompensaController.java: @DeleteMapping("/{id}")
+RecompensaController.java: public ResponseEntity<Void> eliminarRecompensa(@PathVariable Long id) {
+UsuarioController.java: @RequestMapping("/api/usuarios")
+UsuarioController.java: @GetMapping("/{id}")
+UsuarioController.java: @PreAuthorize("hasAuthority('ADMIN')")
+UsuarioController.java: public ResponseEntity<Usuario> obtenerUsuarioPorId(@PathVariable Long id) {
+UsuarioController.java: @PutMapping("/{id}")
+UsuarioController.java: @PreAuthorize("hasAuthority('ADMIN')")
+UsuarioController.java: public ResponseEntity<Usuario> actualizarUsuario(@PathVariable Long id, @RequestBody Usuario usuario) {
+UsuarioController.java: @DeleteMapping("/{id}")
+UsuarioController.java: @PreAuthorize("hasAuthority('ADMIN')")
+UsuarioController.java: public ResponseEntity<Void> eliminarUsuario(@PathVariable Long id) {
+UsuarioController.java: @GetMapping
+UsuarioController.java: @PreAuthorize("hasAuthority('ADMIN')")
+UsuarioController.java: public ResponseEntity<List<Usuario>> listarUsuarios() {
+VentaController.java: @RequestMapping("/api/ventas")
+VentaController.java: @PostMapping
+VentaController.java: public ResponseEntity<Venta> realizarVenta(
+VentaController.java: @GetMapping("/{id}")
+VentaController.java: public ResponseEntity<Venta> obtenerVentaPorId(@PathVariable Long id) {
+VentaController.java: @GetMapping("/usuario/{usuarioId}")
+VentaController.java: public ResponseEntity<List<Venta>> listarVentasPorUsuario(@PathVariable Long usuarioId) {
+VentaController.java: @GetMapping
+VentaController.java: public ResponseEntity<List<Venta>> listarTodasLasVentas() {

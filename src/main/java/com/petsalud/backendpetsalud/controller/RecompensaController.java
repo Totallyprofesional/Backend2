@@ -4,6 +4,7 @@ import com.petsalud.backendpetsalud.entity.Recompensa;
 import com.petsalud.backendpetsalud.service.RecompensaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -15,12 +16,14 @@ public class RecompensaController {
     private RecompensaService recompensaService;
 
     @PostMapping("/usuario/{usuarioId}")
-    public ResponseEntity<Recompensa> agregarRecompensa(@PathVariable Long usuarioId, @RequestBody Recompensa recompensa) {
+    public ResponseEntity<Recompensa> agregarRecompensa(@PathVariable Long usuarioId,
+            @RequestBody Recompensa recompensa) {
         Recompensa nuevaRecompensa = recompensaService.agregarRecompensa(usuarioId, recompensa);
         return ResponseEntity.ok(nuevaRecompensa);
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("@acceso.esDuenoDeRecompensa(#id, authentication)")
     public ResponseEntity<Recompensa> obtenerRecompensaPorId(@PathVariable Long id) {
         return recompensaService.obtenerRecompensaPorId(id)
                 .map(ResponseEntity::ok)
@@ -28,6 +31,7 @@ public class RecompensaController {
     }
 
     @GetMapping("/usuario/{usuarioId}")
+    @PreAuthorize("@acceso.esUsuario(#usuarioId, authentication)")
     public ResponseEntity<List<Recompensa>> listarRecompensasPorUsuario(@PathVariable Long usuarioId) {
         List<Recompensa> recompensas = recompensaService.listarRecompensasPorUsuario(usuarioId);
         return ResponseEntity.ok(recompensas);

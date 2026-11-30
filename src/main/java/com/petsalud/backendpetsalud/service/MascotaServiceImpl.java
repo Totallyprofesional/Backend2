@@ -22,6 +22,12 @@ public class MascotaServiceImpl implements MascotaService {
 
     @Override
     public Mascota registrarMascota(Mascota mascota, Long propietarioId) {
+        if (esVacio(mascota.getNombre())) {
+            throw new IllegalArgumentException("El nombre de la mascota es obligatorio");
+        }
+        if (esVacio(mascota.getEspecie())) {
+            throw new IllegalArgumentException("La especie de la mascota es obligatoria");
+        }
         Usuario propietario = usuarioRepository.findById(propietarioId)
                 .orElseThrow(() -> new IllegalArgumentException("Propietario no encontrado"));
 
@@ -54,5 +60,9 @@ public class MascotaServiceImpl implements MascotaService {
     @Override
     public List<Mascota> listarMascotasPorPropietario(Long propietarioId) {
         return mascotaRepository.findByPropietarioId(propietarioId);
+    }
+
+    private boolean esVacio(String valor) {
+        return valor == null || valor.trim().isEmpty();
     }
 }

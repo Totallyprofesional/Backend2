@@ -1,6 +1,5 @@
 package com.petsalud.backendpetsalud.entity;
 
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

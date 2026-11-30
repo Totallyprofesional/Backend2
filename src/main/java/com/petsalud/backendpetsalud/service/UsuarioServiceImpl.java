@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 
 import com.petsalud.backendpetsalud.entity.Rol;
 import com.petsalud.backendpetsalud.entity.Usuario;
@@ -22,10 +22,16 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     public Usuario registrarUsuario(Usuario usuario) {
+        if (esVacio(usuario.getEmail())) {
+            throw new IllegalArgumentException("El email es obligatorio");
+        }
+        if (esVacio(usuario.getNombre())) {
+            throw new IllegalArgumentException("El nombre es obligatorio");
+        }
         Optional<Usuario> usuarioExistente = usuarioRepository.findByEmail(usuario.getEmail());
         if (usuarioExistente.isPresent()) {
             throw new IllegalArgumentException("El email ya está registrado");
-        }    
+        }
         usuario.setRol(Rol.CLIENTE);
 
         String password = usuario.getPassword();
@@ -64,5 +70,9 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Override
     public List<Usuario> listarUsuarios() {
         return usuarioRepository.findAll();
+    }
+
+    private boolean esVacio(String valor) {
+        return valor == null || valor.trim().isEmpty();
     }
 }

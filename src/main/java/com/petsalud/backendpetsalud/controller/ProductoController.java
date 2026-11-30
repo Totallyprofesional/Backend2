@@ -4,17 +4,20 @@ import com.petsalud.backendpetsalud.entity.Producto;
 import com.petsalud.backendpetsalud.service.ProductoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/productos")
+@PreAuthorize("hasAnyAuthority('CLIENTE', 'VETERINARIO', 'ADMIN')")
 public class ProductoController {
 
     @Autowired
     private ProductoService productoService;
 
     @PostMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Producto> agregarProducto(@RequestBody Producto producto) {
         Producto nuevoProducto = productoService.agregarProducto(producto);
         return ResponseEntity.ok(nuevoProducto);
@@ -28,12 +31,14 @@ public class ProductoController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Producto> actualizarProducto(@PathVariable Long id, @RequestBody Producto producto) {
         Producto productoActualizado = productoService.actualizarProducto(id, producto);
         return ResponseEntity.ok(productoActualizado);
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Void> eliminarProducto(@PathVariable Long id) {
         productoService.eliminarProducto(id);
         return ResponseEntity.noContent().build();
@@ -52,6 +57,7 @@ public class ProductoController {
     }
 
     @GetMapping("/stock-bajo")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<List<Producto>> listarProductosConStockBajo(@RequestParam Integer cantidad) {
         List<Producto> productos = productoService.listarProductosConStockBajo(cantidad);
         return ResponseEntity.ok(productos);

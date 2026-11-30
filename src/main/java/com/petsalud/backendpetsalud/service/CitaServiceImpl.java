@@ -7,6 +7,7 @@ import com.petsalud.backendpetsalud.repository.CitaRepository;
 import com.petsalud.backendpetsalud.repository.MascotaRepository;
 import com.petsalud.backendpetsalud.repository.UsuarioRepository;
 import com.petsalud.backendpetsalud.service.CitaService;
+import com.petsalud.backendpetsalud.entity.Rol;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -34,7 +35,17 @@ public class CitaServiceImpl implements CitaService {
         Usuario veterinario = usuarioRepository.findById(veterinarioId)
                 .orElseThrow(() -> new IllegalArgumentException("Veterinario no encontrado"));
 
-        // Opcional: Verificar disponibilidad del veterinario en ese horario
+        if (mascota.getPropietario() == null) {
+            throw new IllegalArgumentException("La mascota no tiene propietario");
+        }
+
+        if (veterinario.getRol() != Rol.VETERINARIO) {
+            throw new IllegalArgumentException("El usuario no es veterinario");
+        }
+
+        if (citaRepository.existsByVeterinarioIdAndFechaHora(veterinarioId, fechaHora)) {
+            throw new IllegalArgumentException("Ya existe una cita en ese horario");
+        }
 
         Cita cita = Cita.builder()
                 .mascota(mascota)
@@ -80,4 +91,3 @@ public class CitaServiceImpl implements CitaService {
         return citaRepository.findByFechaHoraBetween(inicio, fin);
     }
 }
-

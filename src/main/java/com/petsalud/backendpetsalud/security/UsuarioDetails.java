@@ -12,6 +12,10 @@ public class UsuarioDetails implements UserDetails {
 
     private final Usuario usuario;
 
+    public Long getId() {
+        return usuario.getId();
+    }
+
     public UsuarioDetails(Usuario usuario) {
         this.usuario = usuario;
     }
@@ -38,8 +42,8 @@ public class UsuarioDetails implements UserDetails {
 
     @Override
     public boolean isAccountNonLocked() {
-    return usuario.getBloqueadoHasta() == null
-            || usuario.getBloqueadoHasta().isBefore(java.time.LocalDateTime.now());
+        return usuario.getBloqueadoHasta() == null
+                || usuario.getBloqueadoHasta().isBefore(java.time.LocalDateTime.now());
     }
 
     @Override
