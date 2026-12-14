@@ -5,7 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -46,11 +46,11 @@ public class Mascota {
     @JoinColumn(name = "usuario_id")
     private Usuario propietario;
 
-    @Schema(description = "Citas de la mascota; se gestionan en /api/citas", accessMode = Schema.AccessMode.READ_ONLY)
+    @JsonIgnore
     @OneToMany(mappedBy = "mascota", cascade = CascadeType.ALL)
     private List<Cita> citas;
 
-    @Schema(description = "Expediente médico; se gestiona en /api/expedientes", accessMode = Schema.AccessMode.READ_ONLY)
+    @JsonIgnore
     @OneToMany(mappedBy = "mascota", cascade = CascadeType.ALL)
     private List<ExpedienteMedico> expedientesMedicos;
 }

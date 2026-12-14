@@ -22,7 +22,7 @@ public class Cita {
 
     private LocalDateTime fechaHora;
 
-    private String estado; // Ejemplos: "Agendada", "Cancelada", "Completada"
+    private String estado; 
 
     private String motivo;
 
